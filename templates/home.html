@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Home - ProMed{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to ProMed</h1>
+            <p>Your one-stop solution for managing medicine information and expiry alerts.</p>
+            {% if 'user_id' in session %}
+                <a href="{{ url_for('add_medicine') }}" class="cta-button">Add New Medicine</a>
+            {% else %}
+                <a href="{{ url_for('signup') }}" class="cta-button">Get Started Now</a>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2>What We Offer</h2>
+        <div class="feature-cards">
+            <div class="feature-card">
+                <h3>Manage Medicines</h3>
+                <p>Easily add, view, and update your medicines in one place.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Expiry Alerts</h3>
+                <p>Get timely notifications for medicines that are about to expire.</p>
+            </div>
+            <div class="feature-card">
+                <h3>QR Codes</h3>
+                <p>Each medicine gets its own unique QR code for easy access to details.</p>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

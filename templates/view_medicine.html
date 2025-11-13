@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}{{ medicine.name }} - ProMed{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="text-center mb-5">{{ medicine.name }}</h1>
+    
+    <div class="medicine-details">
+        <div class="medicine-info">
+            <h2>Details</h2>
+            <p><strong>Factory Name:</strong> {{ medicine.factory_name }}</p>
+            <p><strong>Manufacturing Date:</strong> {{ medicine.manufacturing_date.strftime('%d-%m-%Y') }}</p>
+            <p><strong>Expiry Date:</strong> {{ medicine.expiry_date.strftime('%d-%m-%Y') }}</p>
+            <p><strong>Uses:</strong> {{ medicine.uses }}</p>
+        </div>
+        
+        <div class="qr-section">
+            <h3>Scan QR Code</h3>
+            {% set clean_path = medicine.qr_code.replace('static/', '').replace('static\\', '') %}
+<img src="{{ url_for('static', filename=clean_path) }}" 
+     alt="QR Code for {{ medicine.name }}" class="qr-code-img">
+        </div>
+    </div>
+    
+    <div class="text-center mt-4">
+        <a href="{{ url_for('view_medicines') }}" class="btn btn-secondary">Back to Medicines</a>
+    </div>
+</div>
+{% endblock %}
